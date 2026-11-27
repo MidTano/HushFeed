@@ -195,6 +195,16 @@ public class AndroidTargetChangesGuardTest {
         REVIEWED_ADDRESSES.put("https://github.com/login?return_to=",
                 "not fetched or opened: only its length is counted, so Report a problem's link "
                         + "still fits once GitHub's sign-in page wraps it");
+        REVIEWED_ADDRESSES.put("https://api.sponblocktikitoki.dpdns.org",
+                "fetched: the shared ad base's API, behind Cloudflare's firewall. Cloudflare serves "
+                        + "it with a publicly trusted certificate logged in Certificate "
+                        + "Transparency, so the platform's default checks pass without any opt-out; "
+                        + "reached only while the shared base is on, and a failure is logged and "
+                        + "retried at the next daily sync");
+        REVIEWED_ADDRESSES.put("https://cdn.sponblocktikitoki.dpdns.org/db.bin",
+                "fetched: the shared ad base's nightly snapshot, a file served from Cloudflare R2 "
+                        + "through its CDN with a publicly trusted certificate; checked like any "
+                        + "other snapshot before it is merged");
         REVIEWED_ADDRESSES.put("https://ko-fi.com/X8K126YVER",
                 "not fetched: the Support Hushfeed row, opened in the reader's browser");
         REVIEWED_ADDRESSES.put("https://api.github.com/repos/SysAdminDoc/HushFeed/releases/latest",

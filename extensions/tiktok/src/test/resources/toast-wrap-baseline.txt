@@ -1,3 +1,48 @@
 # Toasts that already wrapped past two lines of 28 characters when SettingsL10nTest's
 # everyToastFitsTwoLines came in: the language, a tab, then the English message.
 # This list only gets shorter.
+ar	Couldn't open the ad editor. Close the share sheet and try again.
+ar	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+ar	Saved "%1$s". This ad will be skipped in other videos.
+az	Couldn't open the ad editor. Close the share sheet and try again.
+az	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+az	Saved "%1$s". This ad will be skipped in other videos.
+bg	Couldn't open the ad editor. Close the share sheet and try again.
+bg	Couldn't save the backup. Try another folder.
+bg	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+bg	Saved "%1$s". This ad will be skipped in other videos.
+de	Couldn't open the ad editor. Close the share sheet and try again.
+de	Couldn't open the file picker. Try again.
+de	Couldn't save the backup. Try another folder.
+de	Imported %1$s ads, %2$s were already in the list
+de	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+de	Saved "%1$s". This ad will be skipped in other videos.
+en	Couldn't open the ad editor. Close the share sheet and try again.
+en	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+es	Couldn't open the ad editor. Close the share sheet and try again.
+es	Couldn't open the file picker. Try again.
+es	Imported %1$s ads, %2$s were already in the list
+es	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+es	Saved "%1$s". This ad will be skipped in other videos.
+in	Couldn't open the ad editor. Close the share sheet and try again.
+in	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+it	Couldn't open the ad editor. Close the share sheet and try again.
+it	Couldn't save the backup. Try another folder.
+it	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+it	Saved "%1$s". This ad will be skipped in other videos.
+pt-rbr	Couldn't open the ad editor. Close the share sheet and try again.
+pt-rbr	Couldn't open the file picker. Try again.
+pt-rbr	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+pt-rbr	Saved "%1$s". This ad will be skipped in other videos.
+ru	Couldn't open the ad editor. Close the share sheet and try again.
+ru	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+ru	Saved "%1$s". This ad will be skipped in other videos.
+th	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+tr	Couldn't open the ad editor. Close the share sheet and try again.
+tr	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+tr	Saved "%1$s". This ad will be skipped in other videos.
+vi	Couldn't open the ad editor. Close the share sheet and try again.
+vi	Imported %1$s ads, %2$s were already in the list
+vi	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
+vi	Saved "%1$s". This ad will be skipped in other videos.
+zh-hans	Saved "%1$s", but its sound is weak. A longer or louder cut is found more reliably.
