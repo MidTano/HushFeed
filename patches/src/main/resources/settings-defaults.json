@@ -885,6 +885,19 @@
     "Show the progress bar thumbnail": [
       "show_seekbar_thumbnail"
     ],
+    "Skip ads by sound": [
+      "ad_skip",
+      "ad_skip_shared_db",
+      "ad_skip_share_auto",
+      "ad_skip_share_button",
+      "ad_skip_prescan",
+      "ad_skip_mobile_data",
+      "ad_skip_save_traffic_v2",
+      "ad_skip_whole_video",
+      "ad_skip_retimed",
+      "ad_skip_notice",
+      "ad_skip_strictness"
+    ],
     "Skip content warnings": [
       "hide_sensitive_warnings",
       "hide_unverified_notices",
@@ -985,6 +998,72 @@
       "type": "boolean",
       "default": false
     },
+    "ad_skip": {
+      "field": "AD_SKIP",
+      "key": "ad_skip",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_mobile_data": {
+      "field": "AD_SKIP_MOBILE_DATA",
+      "key": "ad_skip_mobile_data",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_notice": {
+      "field": "AD_SKIP_NOTICE",
+      "key": "ad_skip_notice",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_prescan": {
+      "field": "AD_SKIP_PRESCAN",
+      "key": "ad_skip_prescan",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_retimed": {
+      "field": "AD_SKIP_RETIMED",
+      "key": "ad_skip_retimed",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_save_traffic_v2": {
+      "field": "AD_SKIP_SAVE_TRAFFIC",
+      "key": "ad_skip_save_traffic_v2",
+      "type": "boolean",
+      "default": false
+    },
+    "ad_skip_share_auto": {
+      "field": "AD_SKIP_SHARE_AUTO",
+      "key": "ad_skip_share_auto",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_share_button": {
+      "field": "AD_SKIP_SHARE_BUTTON",
+      "key": "ad_skip_share_button",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_shared_db": {
+      "field": "AD_SKIP_SHARED_DB",
+      "key": "ad_skip_shared_db",
+      "type": "boolean",
+      "default": true
+    },
+    "ad_skip_strictness": {
+      "field": "AD_SKIP_STRICTNESS",
+      "key": "ad_skip_strictness",
+      "type": "string",
+      "default": "normal"
+    },
+    "ad_skip_whole_video": {
+      "field": "AD_SKIP_WHOLE_VIDEO",
+      "key": "ad_skip_whole_video",
+      "type": "boolean",
+      "default": true
+    },
     "allow_add_to_story": {
       "field": "ALLOW_ADD_TO_STORY",
       "key": "allow_add_to_story",
@@ -1083,7 +1162,7 @@
       "field": "AUTO_STREAK_MESSAGE",
       "key": "auto_streak_message",
       "type": "string",
-      "default": "🔥"
+      "default": "\ud83d\udd25"
     },
     "auto_streak_minute": {
       "field": "AUTO_STREAK_MINUTE",
@@ -4457,7 +4536,7 @@
       "field": "REMEMBERED_SPEED",
       "key": "remembered_speed_v2",
       "type": "float",
-      "default": 1
+      "default": 1.0
     },
     "remove_ads": {
       "field": "REMOVE_ADS",

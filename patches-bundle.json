@@ -1,6 +1,6 @@
 {
-  "created_at": "2026-11-28T01:20:00",
-  "description": "HushFeed + Skip ads by sound (v0.86.0) — 160 patches for global TikTok 48.0.2 & 47.4.3 (com.zhiliaoapp.musically) and TikTok Lite 47.8.2.\n\nAdds Skip ads by sound with dual sparse/dense noise-robust Shazam matching, paired real-FFT & resampler speedups, early 30-second scan pass, instant seek-bar preview after marking, JSON backup/import, and 14 animated Kawaii Lottie skip notices.",
+  "created_at": "2026-11-28T15:00:00",
+  "description": "HushFeed + Skip ads by sound (v0.86.0) — 160 patches for global TikTok 48.0.2 (com.zhiliaoapp.musically) and TikTok Lite 47.8.2.\n\nAdds Skip ads by sound with dual sparse/dense noise-robust Shazam matching, paired real-FFT & resampler speedups, early 30-second scan pass, instant seek-bar preview after marking, JSON backup/import, and 14 animated Kawaii Lottie skip notices.",
   "download_url": "https://github.com/MidTano/HushFeed/releases/download/v0.86.0/patches-0.86.0.mpp",
   "signature_download_url": "",
   "version": "0.86.0"

@@ -14,6 +14,12 @@ extensions/tiktok/src/main/java/app/morphe/extension/tiktok/accountmanagement/Na
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/accountmanagement/NativeAccountOwner.java|LJIILL
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/accountmanagement/NativeAccountOwner.java|LJJII
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/accountmanagement/NativeAccountOwner.java|X.03ie
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/adskip/KawaiiLottie.java|LJJIII
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/adskip/KawaiiLottie.java|LJJIIJ
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/adskip/KawaiiLottie.java|X.00RA
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/adskip/KawaiiLottie.java|X.00RG
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/adskip/KawaiiLottie.java|X.00RP
+extensions/tiktok/src/main/java/app/morphe/extension/tiktok/adskip/KawaiiLottie.java|X.00RW
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisibility.java|osd
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisibility.java|ose
 extensions/tiktok/src/main/java/app/morphe/extension/tiktok/blockauthor/FeedVisibility.java|osf

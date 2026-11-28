@@ -148,3 +148,5 @@ live/LiveAutoTap.java|SEAT_ID|ttlive_link_layout_layer_mic_window|app|class-stri
 live/LiveAutoTap.java|BATTLE_ID|tv_pk_countdown_value|app|com.bytedance.android.live.liveinteract.multimatch.ui.MatchCountDownAssem|at:7
 interaction/GestureActions.java|FAVORITE_POPUP_ANCHOR_IDS|48.0.2:id2|app|com.by.andInflater.common_feed_layout_video_favorite|on:InteractFrameLayout#2
 interaction/GestureActions.java|FAVORITE_BUTTON_IDS|48.0.2:ie6|app|com.by.andInflater.common_feed_layout_video_favorite|on:InteractFrameLayout#1
+adskip/AdSkipToast.java|BAR_ID|video_seek_bar|app|com.by.andInflater.detail_feed_video_seek_bar|at:9
+adskip/AdSkipToast.java|NAME_ID|title|app|com.by.andInflater.common_feed_layout_video_title|at:4
