@@ -19,7 +19,9 @@ jobs:
       - name: Test and build
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: ./gradlew :extensions:tiktok:testDebugUnitTest --tests 'app.morphe.extension.tiktok.adskip.*' --tests 'app.morphe.extension.tiktok.download.AdSkipMediaFetchTest' :patches:test :patches:buildAndroid :patches:generatePatchesList --console=plain
+        run: |
+          ./gradlew :extensions:tiktok:testDebugUnitTest --tests 'app.morphe.extension.tiktok.adskip.*' --tests 'app.morphe.extension.tiktok.download.AdSkipMediaFetchTest' :patches:test :patches:buildAndroid --console=plain
+          ./gradlew :patches:generatePatchesList --console=plain
       - uses: actions/upload-artifact@v4
         with:
           name: hushfeed-test-bundle

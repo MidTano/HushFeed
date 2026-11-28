@@ -306,9 +306,9 @@ group = "app.morphe"
 
 patches {
     about {
-        name = "Hushfeed"
+        name = "Hushfeed (MidTano test fork)"
         description = "Hushfeed patches for TikTok 48.0.2 and a first few for TikTok Lite 47.8.2, built for Morphe. Fewer accidental taps, less noise, more control over the feed, inbox, comments and downloads."
-        source = "https://github.com/SysAdminDoc/hushfeed"
+        source = "https://github.com/MidTano/HushFeed"
         author = "SysAdminDoc"
         contact = "https://github.com/SysAdminDoc/hushfeed/issues"
         website = "https://github.com/SysAdminDoc/hushfeed"
