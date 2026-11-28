@@ -3228,8 +3228,8 @@ final class L10nTranslationsZh_Hans {
                 "分享面板中的“标记广告”");
         table.put("Mark an ad",
                 "标记广告");
-        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, Metra skips past it.",
-                "在任意视频中标记一次广告，之后无论它的声音在哪里再次出现，即使混在音乐或噪音中，Metra 都会跳过它.");
+        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, HushFeed skips past it.",
+                "在任意视频中标记一次广告，之后无论它的声音在哪里再次出现，即使混在音乐或噪音中，HushFeed 都会跳过它.");
         table.put("Mark kept messages",
                 "标记保留的消息");
         table.put("Mark saved videos",

@@ -26,7 +26,7 @@ const SIZE = 80, COLS = 10, ROWS = 8;
         for (const clip of clips) {
             const data = await page.evaluate(async ({ clip, SIZE, COLS, ROWS }) => {
                 const container = document.getElementById('clip');
-                const animation = lottie.loadAnimation({ container, renderer: 'canvas', autoplay: false, loop: false, animationData: clip, rendererSettings: { dpr: 1 } });
+                const animation = lottie.loadAnimation({ container, renderer: 'svg', autoplay: false, loop: false, animationData: clip });
                 await new Promise((resolve, reject) => {
                     animation.addEventListener('DOMLoaded', resolve);
                     animation.addEventListener('error', reject);
@@ -36,12 +36,27 @@ const SIZE = 80, COLS = 10, ROWS = 8;
                 sheet.height = SIZE * ROWS;
                 const ctx = sheet.getContext('2d');
                 const frames = COLS * ROWS;
-                const canvas = container.querySelector('canvas');
+                const svg = container.querySelector('svg');
+                svg.setAttribute('width', SIZE);
+                svg.setAttribute('height', SIZE);
+                const serializer = new XMLSerializer();
                 const samples = new Set();
                 for (let i = 0; i < frames; i++) {
                     animation.goToAndStop(i * animation.totalFrames / frames, true);
-                    if (i % 8 === 0) samples.add(canvas.toDataURL());
-                    ctx.drawImage(canvas, (i % COLS) * SIZE, Math.floor(i / COLS) * SIZE, SIZE, SIZE);
+                    // Rasterize a standalone SVG snapshot, never a reused Lottie canvas.
+                    // Each frame is composited into its own transparent tile exactly once.
+                    const snapshot = serializer.serializeToString(svg);
+                    const image = new Image();
+                    const url = URL.createObjectURL(new Blob([snapshot], { type: 'image/svg+xml' }));
+                    try {
+                        image.src = url;
+                        await image.decode();
+                        ctx.drawImage(image, (i % COLS) * SIZE, Math.floor(i / COLS) * SIZE, SIZE, SIZE);
+                        if (i % 8 === 0) {
+                            const pixels = ctx.getImageData((i % COLS) * SIZE, Math.floor(i / COLS) * SIZE, SIZE, SIZE).data;
+                            samples.add(pixels.join(','));
+                        }
+                    } finally { URL.revokeObjectURL(url); }
                 }
                 if (samples.size < 2) throw new Error('Missing animation frames');
                 animation.destroy();

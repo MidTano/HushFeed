@@ -54,10 +54,10 @@ final class AdSegmentList {
         LinearLayout bar = new LinearLayout(c);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(8), dp(8), dp(12), dp(8));
-        ImageView close = AdSkipUi.iconButton(c, AdIcons.Icon.CLOSE, L10n.t("Close"), 40);
+        ImageView close = AdSkipUi.iconButton(c, AdIcons.Icon.CLOSE, L10n.t(activity, "Close"), 40);
         close.setOnClickListener(v -> dialog.dismiss());
         bar.addView(close, new LinearLayout.LayoutParams(dp(40), dp(40)));
-        TextView title = AdSkipUi.text(c, L10n.t("Marked ads"), 18, AdSkipUi.text(), true);
+        TextView title = AdSkipUi.text(c, L10n.t(activity, "Marked ads"), 18, AdSkipUi.text(), true);
         title.setPadding(dp(12), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
         root.addView(bar);
@@ -92,18 +92,18 @@ final class AdSegmentList {
 
         for (int i = segments.size() - 1; i >= 0; i--) list.addView(card(segments.get(i)));
 
-        list.addView(sectionTitle(L10n.t("Backup")));
+        list.addView(sectionTitle(L10n.t(activity, "Backup")));
         LinearLayout backup = section();
         int count = segments.size();
-        View export = actionRow(AdIcons.Icon.DOWNLOAD, AdSkipUi.good(), L10n.t("Export"),
-                count == 0 ? L10n.t("There are no ads to export yet")
-                        : L10n.f("Save %1$s ads to a file", String.valueOf(count)), AdSkipUi.text());
+        View export = actionRow(AdIcons.Icon.DOWNLOAD, AdSkipUi.good(), L10n.t(activity, "Export"),
+                count == 0 ? L10n.t(activity, "There are no ads to export yet")
+                        : L10n.f(activity, "Save %1$s ads to a file", String.valueOf(count)), AdSkipUi.text());
         export.setOnClickListener(v -> AdBackup.export(activity));
         AdSkipUi.enable(export, count > 0);
         backup.addView(export);
         backup.addView(rule());
-        View importRow = actionRow(AdIcons.Icon.UPLOAD, AdSkipUi.good(), L10n.t("Import"),
-                L10n.t("Add ads from a backup file"), AdSkipUi.text());
+        View importRow = actionRow(AdIcons.Icon.UPLOAD, AdSkipUi.good(), L10n.t(activity, "Import"),
+                L10n.t(activity, "Add ads from a backup file"), AdSkipUi.text());
         importRow.setOnClickListener(v -> AdBackup.importFile(activity, () -> {
             if (dialog.isShowing()) refresh();
         }));
@@ -112,9 +112,9 @@ final class AdSegmentList {
 
         if (!segments.isEmpty()) {
             LinearLayout danger = section();
-            View clear = actionRow(AdIcons.Icon.DELETE, AdSkipUi.accent(), L10n.t("Delete all"),
-                    L10n.t("Remove every marked ad from this phone"), AdSkipUi.accent());
-            clear.setOnClickListener(v -> confirm(L10n.t("Delete every marked ad?"), () -> {
+            View clear = actionRow(AdIcons.Icon.DELETE, AdSkipUi.accent(), L10n.t(activity, "Delete all"),
+                    L10n.t(activity, "Remove every marked ad from this phone"), AdSkipUi.accent());
+            clear.setOnClickListener(v -> confirm(L10n.t(activity, "Delete every marked ad?"), () -> {
                 AdSegmentStore.clear();
                 AdScanner.clearAll();
                 refresh();
@@ -128,7 +128,7 @@ final class AdSegmentList {
         List<String> log = AdSkipLog.lines();
         if (!log.isEmpty()) {
             // The log is for troubleshooting, so it stays folded until asked for.
-            TextView heading = AdSkipUi.text(c, L10n.t("Recent checks"), 13, AdSkipUi.text_2(), true);
+            TextView heading = AdSkipUi.text(c, L10n.t(activity, "Recent checks"), 13, AdSkipUi.text_2(), true);
             heading.setGravity(Gravity.CENTER_VERTICAL);
             heading.setPadding(dp(6), dp(10), dp(6), dp(10));
             heading.setCompoundDrawablePadding(dp(6));
@@ -168,9 +168,9 @@ final class AdSegmentList {
 
         LinearLayout tiles = new LinearLayout(c);
         tiles.setOrientation(LinearLayout.HORIZONTAL);
-        tiles.addView(tile(String.valueOf(AdSkipStats.skips()), L10n.t("Ads skipped")),
+        tiles.addView(tile(String.valueOf(AdSkipStats.skips()), L10n.t(activity, "Ads skipped")),
                 new LinearLayout.LayoutParams(0, -2, 1f));
-        tiles.addView(tile(AdSkipStats.duration(AdSkipStats.savedMs()), L10n.t("Time saved")),
+        tiles.addView(tile(AdSkipStats.duration(AdSkipStats.savedMs()), L10n.t(activity, "Time saved")),
                 new LinearLayout.LayoutParams(0, -2, 1f));
         box.addView(tiles);
 
@@ -241,11 +241,11 @@ final class AdSegmentList {
         icon.setImageDrawable(AdIcons.of(c, AdIcons.Icon.GRAPHIC_EQ, AdSkipUi.good(), 28));
         icon.setBackground(AdSkipUi.round(AdSkipUi.surface(), dp(32)));
         box.addView(icon, new LinearLayout.LayoutParams(dp(64), dp(64)));
-        TextView title = AdSkipUi.text(c, L10n.t("No ads marked yet"), 16, AdSkipUi.text(), true);
+        TextView title = AdSkipUi.text(c, L10n.t(activity, "No ads marked yet"), 16, AdSkipUi.text(), true);
         title.setGravity(Gravity.CENTER);
         title.setPadding(0, dp(14), 0, dp(4));
         box.addView(title);
-        TextView how = AdSkipUi.text(c, L10n.t("Open a video's share sheet and tap Mark ad."), 13, AdSkipUi.text_2(), false);
+        TextView how = AdSkipUi.text(c, L10n.t(activity, "Open a video's share sheet and tap Mark ad."), 13, AdSkipUi.text_2(), false);
         how.setGravity(Gravity.CENTER);
         box.addView(how);
         return box;
@@ -288,7 +288,7 @@ final class AdSegmentList {
         name.setMaxLines(2);
         name.setEllipsize(android.text.TextUtils.TruncateAt.END);
         text.addView(name);
-        String details = L10n.f("%1$s s · skipped %2$s times · %3$s",
+        String details = L10n.f(activity, "%1$s s · skipped %2$s times · %3$s",
                 AdSkipUi.seconds(segment.durationMs), String.valueOf(segment.skips),
                 DateFormat.getDateInstance(DateFormat.SHORT).format(new Date(segment.createdAt)));
         TextView detailsView = AdSkipUi.text(c, details, 12, AdSkipUi.text_2(), false);
@@ -298,7 +298,7 @@ final class AdSegmentList {
         Switch toggle = new Switch(c);
         AdSkipUi.tint(toggle, AdSkipUi.good());
         toggle.setChecked(segment.enabled);
-        toggle.setContentDescription(L10n.t("Skip this ad"));
+        toggle.setContentDescription(L10n.t(activity, "Skip this ad"));
         toggle.setOnCheckedChangeListener((b, on) -> {
             AdSegmentStore.setEnabled(segment.id, on);
             name.setTextColor(on ? AdSkipUi.text() : AdSkipUi.text_2());
@@ -306,7 +306,7 @@ final class AdSegmentList {
         });
         card.addView(toggle);
 
-        ImageView more = AdSkipUi.iconButton(c, AdIcons.Icon.MORE, L10n.t("More options"), 36);
+        ImageView more = AdSkipUi.iconButton(c, AdIcons.Icon.MORE, L10n.t(activity, "More options"), 36);
         more.setOnClickListener(v -> menu(segment));
         LinearLayout.LayoutParams moreParams = new LinearLayout.LayoutParams(dp(36), dp(36));
         moreParams.leftMargin = dp(6);
@@ -321,12 +321,12 @@ final class AdSegmentList {
     }
 
     private void menu(AdSegment segment) {
-        String[] items = {L10n.t("Rename"), L10n.t("Delete")};
+        String[] items = {L10n.t(activity, "Rename"), L10n.t(activity, "Delete")};
         new AlertDialog.Builder(activity, AdSkipUi.alertTheme())
                 .setTitle(segment.name)
                 .setItems(items, (d, which) -> {
                     if (which == 0) rename(segment);
-                    else confirm(L10n.f("Delete \"%1$s\"?", segment.name), () -> {
+                    else confirm(L10n.f(activity, "Delete \"%1$s\"?", segment.name), () -> {
                         AdSegmentStore.remove(segment.id);
                         refresh();
                     });
@@ -344,22 +344,22 @@ final class AdSegmentList {
         box.setPadding(dp(20), dp(8), dp(20), 0);
         box.addView(field, new LinearLayout.LayoutParams(-1, -2));
         new AlertDialog.Builder(activity, AdSkipUi.alertTheme())
-                .setTitle(L10n.t("Rename"))
+                .setTitle(L10n.t(activity, "Rename"))
                 .setView(box)
-                .setPositiveButton(L10n.t("Save"), (d, w) -> {
+                .setPositiveButton(L10n.t(activity, "Save"), (d, w) -> {
                     String value = field.getText().toString().trim();
                     if (!value.isEmpty()) AdSegmentStore.rename(segment.id, value);
                     refresh();
                 })
-                .setNegativeButton(L10n.t("Cancel"), null)
+                .setNegativeButton(L10n.t(activity, "Cancel"), null)
                 .show();
     }
 
     private void confirm(String message, Runnable yes) {
         new AlertDialog.Builder(activity, AdSkipUi.alertTheme())
                 .setMessage(message)
-                .setPositiveButton(L10n.t("Delete"), (d, w) -> yes.run())
-                .setNegativeButton(L10n.t("Cancel"), null)
+                .setPositiveButton(L10n.t(activity, "Delete"), (d, w) -> yes.run())
+                .setNegativeButton(L10n.t(activity, "Cancel"), null)
                 .show();
     }
 

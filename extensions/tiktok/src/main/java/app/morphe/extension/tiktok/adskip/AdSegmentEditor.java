@@ -123,7 +123,7 @@ final class AdSegmentEditor {
                 new AdSegmentEditor(activity, aweme).show();
             } catch (Throwable failure) {
                 Logger.printException(() -> "Ad skip: could not open the editor", failure);
-                Utils.showToastShort(L10n.t("Couldn't open the ad editor. Close the share sheet and try again."));
+                Utils.showToastShort(L10n.t(activity, "Couldn't open the ad editor. Close the share sheet and try again."));
             }
         });
     }
@@ -141,13 +141,13 @@ final class AdSegmentEditor {
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(dp(8), dp(8), dp(12), dp(8));
-        ImageView close = AdSkipUi.iconButton(c, AdIcons.Icon.CLOSE, L10n.t("Close"), 40);
+        ImageView close = AdSkipUi.iconButton(c, AdIcons.Icon.CLOSE, L10n.t(activity, "Close"), 40);
         close.setOnClickListener(v -> requestClose());
         bar.addView(close, new LinearLayout.LayoutParams(dp(40), dp(40)));
         LinearLayout heading = new LinearLayout(c);
         heading.setOrientation(LinearLayout.VERTICAL);
         heading.setPadding(dp(12), 0, dp(8), 0);
-        TextView title = AdSkipUi.text(c, L10n.t("Mark an ad"), 17, AdSkipUi.text(), true);
+        TextView title = AdSkipUi.text(c, L10n.t(activity, "Mark an ad"), 17, AdSkipUi.text(), true);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         heading.addView(title);
@@ -160,7 +160,7 @@ final class AdSegmentEditor {
         }
         bar.addView(heading, new LinearLayout.LayoutParams(0, -2, 1f));
         saveButton = new AdSkipUi.IconChip(c, true);
-        saveButton.setChip(AdIcons.Icon.CHECK, L10n.t("Save"));
+        saveButton.setChip(AdIcons.Icon.CHECK, L10n.t(activity, "Save"));
         saveButton.setOnClickListener(v -> save());
         AdSkipUi.enable(saveButton, false);
         bar.addView(saveButton, new LinearLayout.LayoutParams(-2, dp(40)));
@@ -176,12 +176,12 @@ final class AdSegmentEditor {
         loading.setGravity(Gravity.CENTER_HORIZONTAL);
         spinner = AdSkipUi.spinner(c);
         loading.addView(spinner, new LinearLayout.LayoutParams(dp(40), dp(40)));
-        status = AdSkipUi.text(c, L10n.t("Loading the video and its sound…"), 13, AdSkipUi.text_2(), false);
+        status = AdSkipUi.text(c, L10n.t(activity, "Loading the video and its sound…"), 13, AdSkipUi.text_2(), false);
         status.setGravity(Gravity.CENTER);
         status.setPadding(dp(32), dp(14), dp(32), 0);
         loading.addView(status, new LinearLayout.LayoutParams(-1, -2));
         retryButton = new AdSkipUi.IconChip(c, false);
-        retryButton.setChip(AdIcons.Icon.REPLAY, L10n.t("Try again"));
+        retryButton.setChip(AdIcons.Icon.REPLAY, L10n.t(activity, "Try again"));
         retryButton.setVisibility(View.GONE);
         retryButton.setOnClickListener(v -> retry());
         LinearLayout.LayoutParams retryParams = new LinearLayout.LayoutParams(-2, dp(40));
@@ -210,7 +210,7 @@ final class AdSegmentEditor {
         controls.setPadding(dp(12), dp(6), dp(12), dp(10));
         controls.setBackgroundColor(AdSkipUi.bg());
 
-        range = new SegmentRangeView(c, AdSkipUi.accent());
+        range = new SegmentRangeView(c, AdSkipUi.filledAccent());
         range.setListener(new SegmentRangeView.Listener() {
             @Override
             public void rangeChanged(long startMs, long endMs, boolean fromUser, boolean dragging) {
@@ -229,7 +229,7 @@ final class AdSegmentEditor {
             @Override
             public void zoomChanged(boolean zoomed) {
                 AdSkipUi.setIcon(zoomButton, zoomed ? AdIcons.Icon.ZOOM_OUT : AdIcons.Icon.ZOOM_IN, BUTTON_DP);
-                zoomButton.setContentDescription(L10n.t(zoomed ? "Zoom out" : "Zoom in"));
+                zoomButton.setContentDescription(L10n.t(activity, zoomed ? "Zoom out" : "Zoom in"));
             }
 
             @Override
@@ -277,7 +277,7 @@ final class AdSegmentEditor {
         lengthLabel = AdSkipUi.text(c, "", 16, AdSkipUi.text(), true);
         lengthLabel.setGravity(Gravity.CENTER);
         length.addView(lengthLabel);
-        TextView lengthCaption = AdSkipUi.text(c, L10n.t("Length"), 11, AdSkipUi.text_2(), false);
+        TextView lengthCaption = AdSkipUi.text(c, L10n.t(activity, "Length"), 11, AdSkipUi.text_2(), false);
         lengthCaption.setGravity(Gravity.CENTER);
         length.addView(lengthCaption);
         edges.addView(length, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -292,17 +292,17 @@ final class AdSegmentEditor {
         play.setOrientation(LinearLayout.HORIZONTAL);
         play.setGravity(Gravity.CENTER_VERTICAL);
         play.setPadding(0, dp(2), 0, dp(10));
-        playButton = AdSkipUi.iconButton(c, AdIcons.Icon.PLAY, L10n.t("Play"), BUTTON_DP);
+        playButton = AdSkipUi.iconButton(c, AdIcons.Icon.PLAY, L10n.t(activity, "Play"), BUTTON_DP);
         playButton.setOnClickListener(v -> togglePlay());
         play.addView(playButton, new LinearLayout.LayoutParams(dp(BUTTON_DP), dp(BUTTON_DP)));
         playAdButton = new AdSkipUi.IconChip(c, AdSkipUi.surface_hi(), AdSkipUi.text(), true);
-        playAdButton.setChip(AdIcons.Icon.HEADPHONES, L10n.t("Play ad"));
+        playAdButton.setChip(AdIcons.Icon.HEADPHONES, L10n.t(activity, "Play ad"));
         playAdButton.setOnClickListener(v -> playSelection());
         LinearLayout.LayoutParams playAdParams = new LinearLayout.LayoutParams(0, dp(BUTTON_DP), 1f);
         playAdParams.leftMargin = dp(10);
         playAdParams.rightMargin = dp(10);
         play.addView(playAdButton, playAdParams);
-        zoomButton = AdSkipUi.iconButton(c, AdIcons.Icon.ZOOM_IN, L10n.t("Zoom in"), BUTTON_DP);
+        zoomButton = AdSkipUi.iconButton(c, AdIcons.Icon.ZOOM_IN, L10n.t(activity, "Zoom in"), BUTTON_DP);
         zoomButton.setOnClickListener(v -> range.zoom(!range.zoomed()));
         play.addView(zoomButton, new LinearLayout.LayoutParams(dp(BUTTON_DP), dp(BUTTON_DP)));
         controls.addView(play);
@@ -315,7 +315,7 @@ final class AdSegmentEditor {
         nameField.setTextColor(AdSkipUi.text());
         nameField.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 15);
         nameField.setHintTextColor(AdSkipUi.text_2());
-        nameField.setHint(L10n.t("Name"));
+        nameField.setHint(L10n.t(activity, "Name"));
         nameField.setText(defaultName());
         nameField.setBackground(AdSkipUi.round(AdSkipUi.surface(), dp(12)));
         nameField.setPadding(dp(14), 0, dp(14), 0);
@@ -414,7 +414,7 @@ final class AdSegmentEditor {
     @android.annotation.SuppressLint("ClickableViewAccessibility")
     private View nudge(boolean start, long delta) {
         ImageView button = AdSkipUi.iconButton(activity, delta < 0 ? AdIcons.Icon.MINUS : AdIcons.Icon.PLUS,
-                L10n.t(start ? (delta < 0 ? "Start earlier" : "Start later") : (delta < 0 ? "End earlier" : "End later")), 34);
+                L10n.t(activity, start ? (delta < 0 ? "Start earlier" : "Start later") : (delta < 0 ? "End earlier" : "End later")), 34);
         Runnable step = () -> setEdge(start, (start ? range.start() : range.end()) + delta);
         Runnable[] repeat = new Runnable[1];
         long[] interval = {REPEAT_MS};
@@ -460,7 +460,7 @@ final class AdSegmentEditor {
                 android.content.res.ColorStateList.valueOf(AdSkipUi.ripple()), AdSkipUi.round(AdSkipUi.surface(), dp(12)), null));
         chip.setClickable(true);
         chip.setFocusable(true);
-        TextView caption = AdSkipUi.text(c, L10n.t(start ? "Start" : "End"), 11, AdSkipUi.text_2(), false);
+        TextView caption = AdSkipUi.text(c, L10n.t(activity, start ? "Start" : "End"), 11, AdSkipUi.text_2(), false);
         caption.setGravity(Gravity.CENTER);
         caption.setCompoundDrawablesRelative(null, null, AdIcons.of(c, AdIcons.Icon.HEADPHONES, AdSkipUi.text_2(), 11), null);
         caption.setCompoundDrawablePadding(dp(4));
@@ -468,7 +468,7 @@ final class AdSegmentEditor {
         TextView time = AdSkipUi.text(c, "", 15, AdSkipUi.text(), true);
         time.setGravity(Gravity.CENTER);
         chip.addView(time);
-        chip.setContentDescription(L10n.t(start ? "Listen to the start" : "Listen to the end"));
+        chip.setContentDescription(L10n.t(activity, start ? "Listen to the start" : "Listen to the end"));
         chip.setOnClickListener(v -> listenToEdge(start));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
         params.leftMargin = dp(4);
@@ -487,7 +487,7 @@ final class AdSegmentEditor {
 
     private String defaultName() {
         String nick = authorName();
-        String base = L10n.t("Ad");
+        String base = L10n.t(activity, "Ad");
         int n = AdSegmentStore.size() + 1;
         return nick == null ? base + " " + n : base + " " + n + " · " + nick;
     }
@@ -514,10 +514,10 @@ final class AdSegmentEditor {
         }
         pause();
         new android.app.AlertDialog.Builder(activity, AdSkipUi.alertTheme())
-                .setTitle(L10n.t("Discard this ad?"))
-                .setMessage(L10n.t("The part you chose is not saved."))
-                .setPositiveButton(L10n.t("Discard"), (d, w) -> dialog.dismiss())
-                .setNegativeButton(L10n.t("Keep editing"), null)
+                .setTitle(L10n.t(activity, "Discard this ad?"))
+                .setMessage(L10n.t(activity, "The part you chose is not saved."))
+                .setPositiveButton(L10n.t(activity, "Discard"), (d, w) -> dialog.dismiss())
+                .setNegativeButton(L10n.t(activity, "Keep editing"), null)
                 .show();
     }
 
@@ -546,7 +546,7 @@ final class AdSegmentEditor {
 
     private void setTipText() {
         setMeter(AdIcons.Icon.INFO, AdSkipUi.text_2(),
-                L10n.t("Hold a handle still to zoom in. Pinch the strip to zoom."), 0);
+                L10n.t(activity, "Hold a handle still to zoom in. Pinch the strip to zoom."), 0);
     }
 
     private void learnedFineZoom() {
@@ -567,13 +567,13 @@ final class AdSegmentEditor {
         int count = soundCount();
         // Why Save is off always wins over the gesture tip.
         if (count < MIN_HASHES) {
-            setMeter(AdIcons.Icon.WARNING, AdSkipUi.accent(), L10n.t("Too little sound to recognise. Choose a louder part."), 1);
+            setMeter(AdIcons.Icon.WARNING, AdSkipUi.accent(), L10n.t(activity, "Too little sound to recognise. Choose a louder part."), 1);
         } else if (tipShown) {
             setTipText();
         } else if (count < STRONG_HASHES) {
-            setMeter(AdIcons.Icon.GRAPHIC_EQ, AdSkipUi.warn(), L10n.t("Weak sound. A longer or louder part is found more reliably."), 2);
+            setMeter(AdIcons.Icon.GRAPHIC_EQ, AdSkipUi.warn(), L10n.t(activity, "Weak sound. A longer or louder part is found more reliably."), 2);
         } else {
-            setMeter(AdIcons.Icon.GRAPHIC_EQ, AdSkipUi.good(), L10n.t("Clear sound. This part is easy to recognise."), 3);
+            setMeter(AdIcons.Icon.GRAPHIC_EQ, AdSkipUi.good(), L10n.t(activity, "Clear sound. This part is easy to recognise."), 3);
         }
         AdSkipUi.enable(saveButton, prepared && count >= MIN_HASHES);
     }
@@ -605,19 +605,19 @@ final class AdSegmentEditor {
             try {
                 Context context = activity.getApplicationContext();
                 AdAudioSource.sweep(context);
-                setStatus(L10n.t("Downloading the video…"));
+                setStatus(L10n.t(activity, "Downloading the video…"));
                 File pic = AdAudioSource.fetchUrls(context, AdAudioSource.videoUrls(aweme), "edit-video");
                 if (cancel.get()) { pic.delete(); return; }
                 File snd = null;
                 if (AdAudioSource.separateSound(aweme) || !AdAudioSource.hasSound(pic)) {
-                    setStatus(L10n.t("Downloading the sound…"));
+                    setStatus(L10n.t(activity, "Downloading the sound…"));
                     snd = AdAudioSource.fetch(context, aweme, "edit-sound");
                 }
                 final File soundSource = snd != null ? snd : pic;
                 pictureFile = pic;
                 soundFile = snd;
 
-                setStatus(L10n.t("Reading the sound…"));
+                setStatus(L10n.t(activity, "Reading the sound…"));
                 AdAudioSource.Pcm pcm = AdAudioSource.decode(soundSource, Landmarks.SAMPLE_RATE, MAX_LOAD_MS, cancel);
                 if (cancel.get()) return;
                 float[] envelope = envelope(pcm);
@@ -640,7 +640,7 @@ final class AdSegmentEditor {
                 main.post(() -> {
                     if (cancel.get()) return;
                     spinner.setVisibility(View.GONE);
-                    status.setText(L10n.t("Couldn't load this video. Check the connection and try again."));
+                    status.setText(L10n.t(activity, "Couldn't load this video. Check the connection and try again."));
                     status.setTextColor(AdSkipUi.warn());
                     retryButton.setVisibility(View.VISIBLE);
                 });
@@ -654,7 +654,7 @@ final class AdSegmentEditor {
         retryButton.setVisibility(View.GONE);
         spinner.setVisibility(View.VISIBLE);
         status.setTextColor(AdSkipUi.text_2());
-        status.setText(L10n.t("Loading the video and its sound…"));
+        status.setText(L10n.t(activity, "Loading the video and its sound…"));
         for (File file : new File[]{pictureFile, soundFile}) {
             if (file != null) //noinspection ResultOfMethodCallIgnored
                 file.delete();
@@ -781,7 +781,7 @@ final class AdSegmentEditor {
             Logger.printException(() -> "Ad skip: could not play the video in the editor", failure);
             spinner.setVisibility(View.GONE);
             status.setTextColor(AdSkipUi.warn());
-            status.setText(L10n.t("Couldn't play this video. Close the editor and try again."));
+            status.setText(L10n.t(activity, "Couldn't play this video. Close the editor and try again."));
         }
     }
 
@@ -977,8 +977,8 @@ final class AdSegmentEditor {
         boolean playing = isPlaying();
         boolean selection = playing && stopAt >= 0;
         AdSkipUi.setIcon(playButton, playing && !selection ? AdIcons.Icon.PAUSE : AdIcons.Icon.PLAY, BUTTON_DP);
-        playButton.setContentDescription(L10n.t(playing && !selection ? "Pause" : "Play"));
-        playAdButton.setChip(selection ? AdIcons.Icon.STOP : AdIcons.Icon.HEADPHONES, L10n.t(selection ? "Stop" : "Play ad"));
+        playButton.setContentDescription(L10n.t(activity, playing && !selection ? "Pause" : "Play"));
+        playAdButton.setChip(selection ? AdIcons.Icon.STOP : AdIcons.Icon.HEADPHONES, L10n.t(activity, selection ? "Stop" : "Play ad"));
     }
 
     private void setEdge(boolean start, long ms) {
@@ -999,7 +999,7 @@ final class AdSegmentEditor {
         long s = range.start(), e = range.end();
         startLabel.setText(AdSkipUi.time(s, true));
         endLabel.setText(AdSkipUi.time(e, true));
-        lengthLabel.setText(L10n.f("%1$s s", AdSkipUi.seconds(e - s)));
+        lengthLabel.setText(L10n.f(activity, "%1$s s", AdSkipUi.seconds(e - s)));
         updateSound();
     }
 
@@ -1033,8 +1033,8 @@ final class AdSegmentEditor {
             for (AdMatcher.Match m : check) if (Math.abs(m.startMs - s) < 1500) found = true;
             AdSkipLog.add(aid, "saved \"" + savedName + "\" " + cut.count + " hashes, self-check " + (found ? "ok" : "weak"));
             String notice = found
-                    ? L10n.f("Saved \"%1$s\". This ad will be skipped in other videos.", savedName)
-                    : L10n.f("Saved \"%1$s\", but its sound is weak. A longer or louder cut is found more reliably.", savedName);
+                    ? L10n.f(activity, "Saved \"%1$s\". This ad will be skipped in other videos.", savedName)
+                    : L10n.f(activity, "Saved \"%1$s\", but its sound is weak. A longer or louder cut is found more reliably.", savedName);
             Utils.runOnMainThread(() -> Utils.showToastLong(notice));
         });
     }

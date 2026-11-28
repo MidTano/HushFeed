@@ -3228,7 +3228,7 @@ final class L10nTranslationsTh {
                 "\"ทำเครื่องหมายโฆษณา\" ในแผ่นแชร์");
         table.put("Mark an ad",
                 "ทำเครื่องหมายโฆษณา");
-        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, Metra skips past it.",
+        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, HushFeed skips past it.",
                 "ทำเครื่องหมายโฆษณาครั้งเดียวในวิดีโอใดก็ได้ และเมื่อเสียงนั้นเล่นอีกครั้งแม้มีเพลงหรือเสียงรบกวน ระบบจะข้ามให้ทันที");
         table.put("Mark kept messages",
                 "ทำเครื่องหมายข้อความที่เก็บไว้");

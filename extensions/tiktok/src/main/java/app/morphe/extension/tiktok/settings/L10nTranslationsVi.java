@@ -3228,7 +3228,7 @@ final class L10nTranslationsVi {
                 "\"Đánh dấu quảng cáo\" trong bảng chia sẻ");
         table.put("Mark an ad",
                 "Đánh dấu quảng cáo");
-        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, Metra skips past it.",
+        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, HushFeed skips past it.",
                 "Đánh dấu quảng cáo một lần trong bất kỳ video nào, và bất cứ khi nào âm thanh đó phát lại dù có nhạc hay tiếng ồn, ứng dụng sẽ bỏ qua nó.");
         table.put("Mark kept messages",
                 "Đánh dấu tin nhắn được giữ lại");

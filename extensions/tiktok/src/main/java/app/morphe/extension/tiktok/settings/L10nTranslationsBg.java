@@ -3228,7 +3228,7 @@ final class L10nTranslationsBg {
                 "„Маркирай реклама“ в менюто за споделяне");
         table.put("Mark an ad",
                 "Маркиране на реклама");
-        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, Metra skips past it.",
+        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, HushFeed skips past it.",
                 "Маркирайте реклама веднъж в което и да е видео и където звукът й се появи отново, дори под музика или шум, тя ще бъде прескочена.");
         table.put("Mark kept messages",
                 "Отбелязване на запазените съобщения");

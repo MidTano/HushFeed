@@ -15,7 +15,7 @@ public final class AdSkipActions {
 
     public static void mark(Activity activity, Object aweme) {
         if (activity == null || aweme == null) {
-            Utils.showToastShort(L10n.t("Open a video first"));
+            Utils.showToastShort(L10n.t(activity, "Open a video first"));
             return;
         }
         AdSegmentEditor.open(activity, aweme);

@@ -3378,7 +3378,7 @@ Very strict: only the clearest matches	เข้มงวดมาก: เฉพ
 Mark ad	ทำเครื่องหมายโฆษณา
 Mark ad in the share sheet	"ทำเครื่องหมายโฆษณา" ในแผ่นแชร์
 Mark an ad	ทำเครื่องหมายโฆษณา
-Mark an ad once in any video, and wherever its sound plays again, even under music or noise, Metra skips past it.	ทำเครื่องหมายโฆษณาครั้งเดียวในวิดีโอใดก็ได้ และเมื่อเสียงนั้นเล่นอีกครั้งแม้มีเพลงหรือเสียงรบกวน ระบบจะข้ามให้ทันที
+Mark an ad once in any video, and wherever its sound plays again, even under music or noise, HushFeed skips past it.	ทำเครื่องหมายโฆษณาครั้งเดียวในวิดีโอใดก็ได้ และเมื่อเสียงนั้นเล่นอีกครั้งแม้มีเพลงหรือเสียงรบกวน ระบบจะข้ามให้ทันที
 Marked ads	โฆษณาที่ทำเครื่องหมายไว้
 Match strictness	ความเข้มงวดในการจับคู่
 Move on from ad-only videos	เลื่อนผ่านวิดีโอที่เป็นโฆษณาทั้งคลิป

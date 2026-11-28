@@ -97,9 +97,10 @@ final class SegmentRangeView extends View {
         super(context);
         this.density = context.getResources().getDisplayMetrics().density;
         this.accent = accent;
-        wavePaint.setColor(Color.WHITE);
-        waveDim.setColor(0x59FFFFFF);
-        shade.setColor(0xB30E0E10);
+        final boolean dark = AdSkipUi.dark();
+        wavePaint.setColor(dark ? Color.WHITE : 0xFF555563);
+        waveDim.setColor(dark ? 0x59FFFFFF : 0xFF727280);
+        shade.setColor(dark ? 0xB30E0E10 : 0x18FFFFFF);
         frame.setColor(accent);
         frame.setStyle(Paint.Style.STROKE);
         frame.setStrokeWidth(2.5f * density);
@@ -111,10 +112,10 @@ final class SegmentRangeView extends View {
         gripActive.setColor(accent);
         gripActive.setStrokeWidth(1.5f * density);
         gripActive.setStrokeCap(Paint.Cap.ROUND);
-        head.setColor(Color.WHITE);
+        head.setColor(dark ? Color.WHITE : 0xFF24242B);
         head.setStrokeWidth(2 * density);
-        head.setShadowLayer(3 * density, 0, 0, 0x99000000);
-        tick.setColor(0x8CFFFFFF);
+        if (dark) head.setShadowLayer(3 * density, 0, 0, 0x99000000);
+        tick.setColor(dark ? 0x8CFFFFFF : 0xFF555563);
         tick.setTextSize(10 * density);
         thumbBg.setColor(AdSkipUi.surface());
         bubble.setColor(accent);
@@ -129,7 +130,7 @@ final class SegmentRangeView extends View {
         zoomText.setTextAlign(Paint.Align.RIGHT);
         setLayerType(LAYER_TYPE_SOFTWARE, null);
         setHapticFeedbackEnabled(true);
-        setContentDescription(app.morphe.extension.tiktok.settings.L10n.t("Ad range"));
+        setContentDescription(app.morphe.extension.tiktok.settings.L10n.t(context, "Ad range"));
         pinch = new ScaleGestureDetector(context, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
             @Override
             public boolean onScaleBegin(ScaleGestureDetector detector) {

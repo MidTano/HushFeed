@@ -140,7 +140,7 @@ final class AdSkipToast {
         background.setStroke(Math.max(1, dp(activity, 0.75f)), AdSkipUi.divider());
         pill.setBackground(background);
         pill.setElevation(dp(activity, 5));
-        pill.setContentDescription(L10n.f("Ad skipped: %1$s", name));
+        pill.setContentDescription(L10n.f(activity, "Ad skipped: %1$s", name));
 
         pill.addView(pill.ring, new LinearLayout.LayoutParams(dp(activity, 36), dp(activity, 36)));
 
@@ -148,7 +148,7 @@ final class AdSkipToast {
         text.setOrientation(LinearLayout.VERTICAL);
         text.setPadding(dp(activity, 9), 0, dp(activity, 8), 0);
         TextView caption = new TextView(activity);
-        caption.setText(L10n.t("Ad skipped"));
+        caption.setText(L10n.t(activity, "Ad skipped"));
         caption.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
         caption.setTextColor(AdSkipUi.good());
         caption.setTypeface(Typeface.DEFAULT_BOLD);
@@ -179,10 +179,10 @@ final class AdSkipToast {
             ImageView icon = new ImageView(activity);
             icon.setImageDrawable(AdIcons.of(activity, AdIcons.Icon.REPLAY, AdSkipUi.good(), 15));
             action.addView(icon, new LinearLayout.LayoutParams(dp(activity, 15), dp(activity, 15)));
-            TextView words = text14(activity, L10n.t("Watch it"), AdSkipUi.good(), true);
+            TextView words = text14(activity, L10n.t(activity, "Watch it"), AdSkipUi.good(), true);
             words.setPadding(dp(activity, 5), 0, 0, 0);
             action.addView(words, centred());
-            action.setContentDescription(L10n.t("Watch it"));
+            action.setContentDescription(L10n.t(activity, "Watch it"));
             action.setOnClickListener(v -> {
                 if (shown.get() != pill) return;
                 dismiss();

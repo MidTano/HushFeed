@@ -3633,7 +3633,7 @@ final class L10nTranslationsAr {
                 "«تحديد إعلان» في قائمة المشاركة");
         table.put("Mark an ad",
                 "تحديد إعلان");
-        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, Metra skips past it.",
+        table.put("Mark an ad once in any video, and wherever its sound plays again, even under music or noise, HushFeed skips past it.",
                 "حدد الإعلان مرة واحدة في أي فيديو، وأينما تكرر صوته حتى مع الموسيقى أو الضوضاء فسيتم تخطيه.");
         table.put("Mark kept messages",
                 "تعليم الرسائل المحفوظة");
