@@ -37,7 +37,7 @@ import app.morphe.extension.tiktok.settings.L10n;
 
 import java.lang.ref.WeakReference;
 
-/** Floating skip notice pill with countdown ring, Watch-it action, and vote controls. */
+/** Floating skip notice pill with countdown ring, Watch-it action. */
 final class AdSkipToast {
     private static final long VISIBLE_MS = KawaiiLottie.MIN_VISIBLE_MS;
     private static final float BASE_ALPHA = 0.80f;
@@ -47,15 +47,13 @@ final class AdSkipToast {
     private static final int FALLBACK_BOTTOM_PX = 200;
     private static final String NAME_ID = "title";
     private static final String BAR_ID = "video_seek_bar";
-    private static final int UP_COLOR = 0xFF2BD96B;
-    private static final int DOWN_COLOR = 0xFFFF6B6B;
 
     private static WeakReference<View> shown = new WeakReference<>(null);
     private static int generation;
 
     private AdSkipToast() {}
 
-    static void showNotice(String name, String serverId, @Nullable Runnable watch) {
+    static void showNotice(String name, @Nullable Runnable watch) {
         Utils.runOnMainThread(() -> {
             try {
                 Activity activity = Utils.getActivity();
@@ -64,7 +62,7 @@ final class AdSkipToast {
                 if (root == null) return;
                 dismiss();
                 int token = ++generation;
-                Pill pill = buildPill(activity, name, serverId, watch);
+                Pill pill = buildPill(activity, name, watch);
                 FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(-2, -2,
                         Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
                 params.bottomMargin = bottomMargin(activity, root);
@@ -132,13 +130,14 @@ final class AdSkipToast {
         return null;
     }
 
-    private static Pill buildPill(Activity activity, String name, String serverId, @Nullable Runnable watch) {
+    private static Pill buildPill(Activity activity, String name, @Nullable Runnable watch) {
+        AdSkipUi.useHost(activity);
         Pill pill = new Pill(activity);
         pill.setPadding(dp(activity, 6), dp(activity, 5), dp(activity, watch == null ? 14 : 6), dp(activity, 5));
         GradientDrawable background = new GradientDrawable();
-        background.setColor(0xC0151517);
+        background.setColor(AdSkipUi.noticeBackground());
         background.setCornerRadius(dp(activity, 22));
-        background.setStroke(Math.max(1, dp(activity, 0.75f)), 0x18FFFFFF);
+        background.setStroke(Math.max(1, dp(activity, 0.75f)), AdSkipUi.divider());
         pill.setBackground(background);
         pill.setElevation(dp(activity, 5));
         pill.setContentDescription(L10n.f("Ad skipped: %1$s", name));
@@ -151,7 +150,7 @@ final class AdSkipToast {
         TextView caption = new TextView(activity);
         caption.setText(L10n.t("Ad skipped"));
         caption.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
-        caption.setTextColor(AdSkipBar.MARK);
+        caption.setTextColor(AdSkipUi.good());
         caption.setTypeface(Typeface.DEFAULT_BOLD);
         caption.setLetterSpacing(0.02f);
         caption.setIncludeFontPadding(false);
@@ -159,7 +158,7 @@ final class AdSkipToast {
         TextView label = new TextView(activity);
         label.setText(name);
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        label.setTextColor(0xF2FFFFFF);
+        label.setTextColor(AdSkipUi.text());
         label.setMaxLines(1);
         label.setEllipsize(TextUtils.TruncateAt.END);
         label.setMaxWidth(dp(activity, 168));
@@ -174,13 +173,13 @@ final class AdSkipToast {
             action.setGravity(Gravity.CENTER);
             action.setPadding(dp(activity, 9), dp(activity, 7), dp(activity, 11), dp(activity, 7));
             GradientDrawable fill = new GradientDrawable();
-            fill.setColor(0x242BD96B);
+            fill.setColor(AdSkipUi.goodTint());
             fill.setCornerRadius(dp(activity, 16));
-            action.setBackground(new RippleDrawable(ColorStateList.valueOf(0x40FFFFFF), fill, null));
+            action.setBackground(new RippleDrawable(ColorStateList.valueOf(AdSkipUi.ripple()), fill, null));
             ImageView icon = new ImageView(activity);
-            icon.setImageDrawable(AdIcons.of(activity, AdIcons.Icon.REPLAY, AdSkipBar.MARK, 15));
+            icon.setImageDrawable(AdIcons.of(activity, AdIcons.Icon.REPLAY, AdSkipUi.good(), 15));
             action.addView(icon, new LinearLayout.LayoutParams(dp(activity, 15), dp(activity, 15)));
-            TextView words = text14(activity, L10n.t("Watch it"), AdSkipBar.MARK, true);
+            TextView words = text14(activity, L10n.t("Watch it"), AdSkipUi.good(), true);
             words.setPadding(dp(activity, 5), 0, 0, 0);
             action.addView(words, centred());
             action.setContentDescription(L10n.t("Watch it"));
@@ -193,18 +192,6 @@ final class AdSkipToast {
             pill.addView(action, centred());
         }
 
-        if (SharedDb.canVote(serverId)) {
-            pill.addView(divider(activity));
-            ImageView up = voteButton(activity);
-            ImageView down = voteButton(activity);
-            showVote(activity, up, down, SharedDb.myVote(serverId));
-            up.setOnClickListener(v -> castVote(activity, serverId, 1, up, down));
-            down.setOnClickListener(v -> castVote(activity, serverId, -1, up, down));
-            up.setContentDescription(L10n.t("Correct"));
-            down.setContentDescription(L10n.t("Wrong"));
-            pill.addView(up);
-            pill.addView(down);
-        }
         return pill;
     }
 
@@ -392,15 +379,15 @@ final class AdSkipToast {
         Ring(Activity activity) {
             super(activity);
             float density = activity.getResources().getDisplayMetrics().density;
-            disc.setColor(0x2E2BD96B);
-            track.setColor(0x382BD96B);
+            disc.setColor(AdSkipUi.goodTint());
+            track.setColor(AdSkipUi.goodTint());
             track.setStyle(Paint.Style.STROKE);
             track.setStrokeWidth(2 * density);
-            arc.setColor(AdSkipBar.MARK);
+            arc.setColor(AdSkipUi.good());
             arc.setStyle(Paint.Style.STROKE);
             arc.setStrokeWidth(2 * density);
             arc.setStrokeCap(Paint.Cap.ROUND);
-            fallbackIcon = AdIcons.of(activity, AdIcons.Icon.FAST_FORWARD, AdSkipBar.MARK, 16);
+            fallbackIcon = AdIcons.of(activity, AdIcons.Icon.FAST_FORWARD, AdSkipUi.good(), 16);
             emojiIdx = KawaiiLottie.nextIndex();
             Utils.runOnBackgroundThread(() -> {
                 try {
@@ -452,56 +439,6 @@ final class AdSkipToast {
                 canvas.restore();
             }
         }
-    }
-
-    private static View divider(Activity activity) {
-        View line = new View(activity);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(activity, 1), dp(activity, 18));
-        params.leftMargin = dp(activity, 5);
-        params.rightMargin = dp(activity, 5);
-        params.gravity = Gravity.CENTER_VERTICAL;
-        line.setBackgroundColor(0x33FFFFFF);
-        line.setLayoutParams(params);
-        return line;
-    }
-
-    private static ImageView voteButton(Activity activity) {
-        ImageView button = new ImageView(activity);
-        int size = dp(activity, 30);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
-        params.gravity = Gravity.CENTER_VERTICAL;
-        params.leftMargin = dp(activity, 1);
-        params.rightMargin = dp(activity, 1);
-        button.setLayoutParams(params);
-        button.setScaleType(ImageView.ScaleType.CENTER);
-        GradientDrawable mask = new GradientDrawable();
-        mask.setColor(Color.WHITE);
-        mask.setCornerRadius(size / 2f);
-        button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x40FFFFFF), null, mask));
-        return button;
-    }
-
-    /** The chosen vote filled and bright, the other one outlined; both plain before a vote. */
-    private static void showVote(Activity activity, ImageView up, ImageView down, int vote) {
-        up.setImageDrawable(AdIcons.of(activity, vote > 0 ? AdIcons.Icon.THUMB_UP_FILLED : AdIcons.Icon.THUMB_UP,
-                UP_COLOR, 18));
-        down.setImageDrawable(AdIcons.of(activity, vote < 0 ? AdIcons.Icon.THUMB_DOWN_FILLED : AdIcons.Icon.THUMB_DOWN,
-                DOWN_COLOR, 18));
-        up.setAlpha(vote < 0 ? 0.4f : 1f);
-        down.setAlpha(vote > 0 ? 0.4f : 1f);
-    }
-
-    private static void castVote(Activity activity, String serverId, int vote,
-            ImageView up, ImageView down) {
-        if (!SharedDb.vote(serverId, vote)) return;
-        showVote(activity, up, down, vote);
-        ImageView chosen = vote > 0 ? up : down;
-        chosen.animate().scaleX(1.25f).scaleY(1.25f).setDuration(120)
-                .withEndAction(() -> chosen.animate().scaleX(1f).scaleY(1f).setDuration(120).start()).start();
-        int token = generation;
-        Utils.runOnMainThreadDelayed(() -> {
-            if (token == generation) dismiss();
-        }, 900);
     }
 
     private static TextView text14(Activity activity, String text, int color, boolean bold) {

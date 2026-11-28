@@ -90,7 +90,6 @@ final class AdMatcher {
             int total = 0;
             for (AdSegment segment : all) {
                 if (!segment.enabled || segment.hashes.length == 0) continue;
-                if (SharedDb.myVote(segment.sharedServerId) < 0) continue;
                 if (used.size() >= 0xFFFF) break;
                 used.add(segment);
                 total += segment.hashes.length;

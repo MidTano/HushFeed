@@ -95,7 +95,6 @@ final class AdBackup {
                     .put("created", s.createdAt)
                     .put("duration_ms", s.durationMs)
                     .put("source", s.sourceAid == null ? "" : s.sourceAid)
-                    .put("shared", s.sharedServerId == null ? "" : s.sharedServerId)
                     .put("enabled", s.enabled)
                     .put("skips", s.skips)
                     .put("last_skip", s.lastSkipAt)
@@ -137,7 +136,7 @@ final class AdBackup {
                 AdSegment segment = new AdSegment(0, name.isEmpty() ? L10n.t("Ad") : name, ad.optLong("created"),
                         duration, source.isEmpty() ? null : source, hashes, times, frames,
                         ad.optBoolean("enabled", true), Math.max(0, ad.optInt("skips")), ad.optLong("last_skip"));
-                if (!shared.isEmpty()) segment.sharedServerId = shared;
+                if (AdSegmentStore.isLegacySharedOnly(segment.sourceAid, shared)) continue;
                 out.add(segment);
             } catch (Exception ignored) {
             }

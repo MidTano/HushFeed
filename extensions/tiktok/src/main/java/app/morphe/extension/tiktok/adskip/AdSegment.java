@@ -20,7 +20,6 @@ final class AdSegment {
     volatile long lastSkipAt;
 
     /** Shared database ID, or null for local-only segments. */
-    volatile String sharedServerId;
 
     AdSegment(long id, String name, long createdAt, long durationMs, String sourceAid,
             int[] hashes, int[] times, int frames, boolean enabled, int skips, long lastSkipAt) {

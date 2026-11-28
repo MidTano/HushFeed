@@ -38,8 +38,9 @@ val adSkipPatch = bytecodePatch(
     name = "Skip ads by sound",
     description = "Lets you mark an ad in any video from its share sheet, then skips that ad by " +
         "its sound wherever it plays again, even under music or noise, the way Shazam finds a " +
-        "song. Ads are fingerprinted and matched on your phone. On by default. Manage it in " +
+        "song. Ads are fingerprinted and matched on your phone. Off by default. Manage it in " +
         "Hushfeed settings > Feed filter.",
+default = false,
 ) {
     category("Feed")
     dependsOn(settingsPatch, sharedExtensionPatch, sessionPlaybackBridgePatch, ownedShareActionsPatch)

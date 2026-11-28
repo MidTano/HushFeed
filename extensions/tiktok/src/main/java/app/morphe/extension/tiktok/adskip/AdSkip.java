@@ -86,7 +86,6 @@ public final class AdSkip {
         try {
             // The selected patch's player hook also runs before settings have been opened.
             SettingsStatus.enableAdSkip();
-            SharedDb.syncIfDue();
             if (aweme == null) return;
             String aid = Reflect.string(aweme, "getAid", "aid");
             if (aid == null) return;
@@ -231,7 +230,7 @@ public final class AdSkip {
     }
 
     private static boolean eligible(AdMatcher.Match match) {
-        if (!AdSkipPlayback.canSkip(match.segment.enabled, SharedDb.myVote(match.segment.sharedServerId))) return false;
+        if (!match.segment.enabled) return false;
         return videoSession == null || !videoSession.allows(match.segment.id, match.startMs, match.endMs);
     }
 
@@ -255,7 +254,7 @@ public final class AdSkip {
                 attempt.advanced = true;
                 AdSegmentStore.recordSkip(match.segment, Math.max(0, duration - position));
                 AdSkipLog.add(aid, "whole video is " + match.segment.name + ", moved on");
-                showSkipNotice(match.segment.name, match.segment.sharedServerId, null);
+                showSkipNotice(match.segment.name, null);
                 return;
             }
             attempt.seekAccepted = seekTo(target, duration);
@@ -272,7 +271,7 @@ public final class AdSkip {
         long savedMs = attempt.target - attempt.from;
         AdSegmentStore.recordSkip(match.segment, savedMs);
         AdSkipLog.add(aid, "skipped " + match.segment.name + ", saved " + savedMs + "ms");
-        showSkipNotice(match.segment.name, match.segment.sharedServerId, () -> {
+        showSkipNotice(match.segment.name, () -> {
             synchronized (AdSkip.class) {
                 if (!active() || !aid.equals(playingAid) || videoSession != session || !stillOnVideo(aid)) return;
                 videoSession.replay(session, match.segment.id, Math.max(0, match.startMs),
@@ -284,10 +283,10 @@ public final class AdSkip {
         });
     }
 
-    private static void showSkipNotice(String name, String serverId, Runnable undo) {
+    private static void showSkipNotice(String name, Runnable undo) {
         AdSkipBar.refresh();
         if (!Settings.AD_SKIP_NOTICE.get()) return;
-        AdSkipToast.showNotice(name, serverId, undo);
+        AdSkipToast.showNotice(name, undo);
     }
 
     private static boolean stillOnVideo(String aid) {

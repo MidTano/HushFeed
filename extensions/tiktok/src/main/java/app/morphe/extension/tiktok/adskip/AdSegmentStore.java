@@ -90,7 +90,7 @@ final class AdSegmentStore {
         return generation;
     }
 
-    /** Imports segments not already present by sound fingerprint or shared server ID. */
+    /** Imports segments not already present by sound fingerprint. */
     static int importAll(List<AdSegment> incoming) {
         synchronized (LOCK) {
             ensureLoaded();
@@ -100,8 +100,7 @@ final class AdSegmentStore {
             for (AdSegment in : incoming) {
                 boolean known = false;
                 for (AdSegment s : segments) {
-                    if (sameSound(s, in.hashes, in.times)
-                            || (in.sharedServerId != null && in.sharedServerId.equals(s.sharedServerId))) {
+                    if (sameSound(s, in.hashes, in.times)) {
                         known = true;
                         break;
                     }
@@ -109,7 +108,6 @@ final class AdSegmentStore {
                 if (known) continue;
                 AdSegment copy = new AdSegment(id++, in.name, in.createdAt > 0 ? in.createdAt : System.currentTimeMillis(),
                         in.durationMs, in.sourceAid, in.hashes, in.times, in.frames, in.enabled, in.skips, in.lastSkipAt);
-                copy.sharedServerId = in.sharedServerId;
                 segments.add(copy);
                 added++;
             }
@@ -167,186 +165,13 @@ final class AdSegmentStore {
         }
     }
 
-    /** One segment of the shared base as the server sent it. */
-    static final class Shared {
-        final String serverId;
-        final int number;
-        final boolean hidden;
-        final long durationMs;
-        final int frames;
-        final int[] hashes;
-        final int[] times;
-        final int score;
-
-        Shared(String serverId, int number, boolean hidden, long durationMs, int frames, int[] hashes, int[] times,
-                int score) {
-            this.serverId = serverId;
-            this.number = number;
-            this.hidden = hidden;
-            this.durationMs = durationMs;
-            this.frames = frames > 0 ? frames : Landmarks.msToFrame(durationMs);
-            this.hashes = hashes;
-            this.times = times;
-            this.score = score;
-        }
-    }
-
-    /** Merges shared database segments into the local store. */
-    static int mergeShared(List<Shared> incoming) {
-        return mergeShared(incoming, -1);
-    }
-
-    /**
-     * Merges shared segments; when {@code snapshotAtMs >= 0}, removes shared-only segments older
-     * than {@code snapshotAtMs} that are absent from the snapshot.
-     */
-    static int mergeShared(List<Shared> incoming, long snapshotAtMs) {
-        synchronized (LOCK) {
-            ensureLoaded();
-            int added = 0;
-            boolean dirty = false;
-            if (snapshotAtMs >= 0) {
-                java.util.Set<String> present = new java.util.HashSet<>();
-                for (Shared entry : incoming) if (!entry.hidden) present.add(entry.serverId);
-                for (java.util.Iterator<AdSegment> it = segments.iterator(); it.hasNext(); ) {
-                    AdSegment s = it.next();
-                    if (isSharedOnly(s) && s.sharedServerId != null && s.createdAt < snapshotAtMs
-                            && !present.contains(s.sharedServerId)) {
-                        it.remove();
-                        dirty = true;
-                    }
-                }
-            }
-            for (Shared entry : incoming) {
-                AdSegment known = null;
-                for (AdSegment s : segments) {
-                    if (entry.serverId.equals(s.sharedServerId) || entry.serverId.equals(s.sourceAid)) {
-                        known = s;
-                        break;
-                    }
-                }
-                if (known == null) {
-                    for (AdSegment s : segments) {
-                        if (sameSound(s, entry.hashes, entry.times)) {
-                            known = s;
-                            break;
-                        }
-                    }
-                }
-                if (entry.hidden) {
-                    if (known == null) continue;
-                    if (isSharedOnly(known)) segments.remove(known);
-                    else if (entry.serverId.equals(known.sharedServerId)) known.sharedServerId = null;
-                    dirty = true;
-                    continue;
-                }
-                if (known != null && isSharedOnly(known) && known.frames != entry.frames) {
-                    AdSegment fixed = new AdSegment(known.id, known.name, known.createdAt, entry.durationMs, null,
-                            entry.hashes, entry.times, entry.frames, known.enabled, known.skips, known.lastSkipAt);
-                    fixed.sharedServerId = entry.serverId;
-                    segments.set(segments.indexOf(known), fixed);
-                    known = fixed;
-                    dirty = true;
-                }
-                if (known != null) {
-                    if (known.sharedServerId == null) {
-                        known.sharedServerId = entry.serverId;
-                        dirty = true;
-                    }
-                    if (isSharedOnly(known) && entry.number > 0 && !sharedName(entry.number).equals(known.name)
-                            && isDefaultSharedName(known.name)) {
-                        known.name = sharedName(entry.number);
-                        dirty = true;
-                    }
-                    continue;
-                }
-                long id = System.currentTimeMillis();
-                for (AdSegment s : segments) if (s.id >= id) id = s.id + 1;
-                String name = entry.number > 0 ? sharedName(entry.number) : sharedName(sharedCount() + 1);
-                AdSegment segment = new AdSegment(id, name, System.currentTimeMillis(), entry.durationMs, null,
-                        entry.hashes, entry.times, entry.frames, true, 0, 0);
-                segment.sharedServerId = entry.serverId;
-                segments.add(segment);
-                added++;
-                dirty = true;
-            }
-            if (dirty) changed();
-            else if (saveFailed) save(); // an earlier merge is still only in memory
-            return added;
-        }
-    }
-
-    /** The server took this segment; it can be voted on from now. */
-    static void linkShared(long id, String serverId) {
-        synchronized (LOCK) {
-            ensureLoaded();
-            for (AdSegment s : segments) {
-                if (s.id == id && s.sharedServerId == null) {
-                    s.sharedServerId = serverId;
-                    save();
-                }
-            }
-        }
-    }
-
-    /** Whether this base segment was cut by someone else, so the reader may vote on it. */
-    static boolean isOthers(String serverId) {
-        synchronized (LOCK) {
-            ensureLoaded();
-            for (AdSegment s : segments) if (serverId.equals(s.sharedServerId)) return isSharedOnly(s);
-            return false;
-        }
-    }
-
-    /** A vote down takes a segment out of matching and undoing it puts it back. */
-    static void votesChanged() {
-        synchronized (LOCK) {
-            ensureLoaded();
-            generation++;
-            index = AdMatcher.Index.build(segments);
-        }
-    }
-
-    /** Came from the shared base and was never marked on this phone. */
-    static boolean isSharedOnly(AdSegment s) {
-        return s.sharedServerId != null && (s.sourceAid == null || s.sourceAid.equals(s.sharedServerId));
-    }
-
-    static String sharedName(int number) {
-        return "ad" + number;
-    }
-
-    private static boolean isDefaultSharedName(String name) {
-        return name == null || name.isEmpty() || name.equals("Ad (shared)") || name.matches("ad\\d+");
-    }
-
-    private static int sharedCount() {
-        int n = 0;
-        for (AdSegment s : segments) if (isSharedOnly(s)) n++;
-        return n;
-    }
-
     private static boolean sameSound(AdSegment s, int[] hashes, int[] times) {
         return java.util.Arrays.equals(s.hashes, hashes) && java.util.Arrays.equals(s.times, times);
     }
 
-    /** Deduplicates shared copies of locally created segments by sound fingerprint. */
-    private static boolean dropSharedCopies() {
-        boolean dirty = false;
-        for (int i = segments.size() - 1; i >= 0; i--) {
-            AdSegment copy = segments.get(i);
-            if (!isSharedOnly(copy)) continue;
-            for (AdSegment own : segments) {
-                if (own == copy || isSharedOnly(own) || !sameSound(own, copy.hashes, copy.times)) continue;
-                if (own.sharedServerId == null) own.sharedServerId = copy.sharedServerId;
-                own.skips += copy.skips;
-                own.lastSkipAt = Math.max(own.lastSkipAt, copy.lastSkipAt);
-                segments.remove(i);
-                dirty = true;
-                break;
-            }
-        }
-        return dirty;
+    // An older HushFeed bundle can leave downloaded marks in its local file.
+    static boolean isLegacySharedOnly(String sourceAid, String serverId) {
+        return !serverId.isEmpty() && (sourceAid == null || sourceAid.isEmpty() || sourceAid.equals(serverId));
     }
 
     static void clear() {
@@ -367,7 +192,7 @@ final class AdSegmentStore {
             segment.lastSkipAt = System.currentTimeMillis();
             statsDirty = true;
         }
-        AdSkipStats.record(segment.sharedServerId, savedMs);
+        AdSkipStats.record(savedMs);
         Utils.runOnMainThreadDelayed(AdSegmentStore::flushStats, 5_000);
     }
 
@@ -419,46 +244,26 @@ final class AdSegmentStore {
                     for (int k = 0; k < n; k++) times[k] = in.readInt();
                     AdSegment seg = new AdSegment(id, name, created, duration, aid.isEmpty() ? null : aid,
                             hashes, times, frames, enabled, skips, lastSkip);
-                    if (version >= VERSION) {
-                        try { String srvId = in.readUTF(); if (!srvId.isEmpty()) seg.sharedServerId = srvId; }
-                        catch (java.io.EOFException ignored) { }
-                    }
+                    String legacyServerId = in.readUTF();
+                    if (isLegacySharedOnly(aid, legacyServerId)) continue;
                     segments.add(seg);
                 }
             } catch (java.io.FileNotFoundException missing) {
-                if (!file.exists()) SharedDb.forgetSyncProgress();
-                else Logger.printException(() -> "Ad skip: could not open the ad list", missing);
+                if (file.exists()) Logger.printException(() -> "Ad skip: could not open the ad list", missing);
             } catch (Exception failure) {
                 Logger.printException(() -> "Ad skip: could not read the ad list", failure);
                 File broken = new File(file.getParentFile(), FILE + ".broken");
                 //noinspection ResultOfMethodCallIgnored
                 file.renameTo(broken);
                 segments.clear();
-                SharedDb.forgetSyncProgress();
             }
         }
-        if (dropSharedCopies()) save();
         index = AdMatcher.Index.build(segments);
-    }
-
-    private static volatile boolean saveFailed;
-
-    /** Reads the list now if it isn't yet, recovering a lost one before a sync relies on it. */
-    static void load() {
-        synchronized (LOCK) {
-            ensureLoaded();
-        }
-    }
-
-    /** Whether the last write of the list failed, so a sync must not count what it merged as kept. */
-    static boolean lastSaveFailed() {
-        return saveFailed;
     }
 
     private static void save() {
         File file = file();
         if (file == null) return;
-        saveFailed = true;
         AtomicFile atomic = new AtomicFile(file);
         FileOutputStream raw = null;
         try {
@@ -480,7 +285,7 @@ final class AdSegmentStore {
                 out.writeInt(s.hashes.length);
                 for (int h : s.hashes) out.writeInt(h);
                 for (int t : s.times) out.writeInt(t);
-                out.writeUTF(s.sharedServerId == null ? "" : s.sharedServerId);
+                out.writeUTF(""); // Keep the on-disk record compatible with older local backups.
             }
             out.flush();
             atomic.finishWrite(raw);
@@ -489,7 +294,6 @@ final class AdSegmentStore {
             Logger.printException(() -> "Ad skip: could not save the ad list", failure);
             return;
         }
-        saveFailed = false;
     }
 
     private static File file() {

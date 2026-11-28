@@ -887,8 +887,6 @@
     ],
     "Skip ads by sound": [
       "ad_skip",
-      "ad_skip_shared_db",
-      "ad_skip_share_auto",
       "ad_skip_share_button",
       "ad_skip_prescan",
       "ad_skip_mobile_data",
@@ -1002,7 +1000,7 @@
       "field": "AD_SKIP",
       "key": "ad_skip",
       "type": "boolean",
-      "default": true
+      "default": false
     },
     "ad_skip_mobile_data": {
       "field": "AD_SKIP_MOBILE_DATA",
@@ -1034,21 +1032,9 @@
       "type": "boolean",
       "default": false
     },
-    "ad_skip_share_auto": {
-      "field": "AD_SKIP_SHARE_AUTO",
-      "key": "ad_skip_share_auto",
-      "type": "boolean",
-      "default": true
-    },
     "ad_skip_share_button": {
       "field": "AD_SKIP_SHARE_BUTTON",
       "key": "ad_skip_share_button",
-      "type": "boolean",
-      "default": true
-    },
-    "ad_skip_shared_db": {
-      "field": "AD_SKIP_SHARED_DB",
-      "key": "ad_skip_shared_db",
       "type": "boolean",
       "default": true
     },
