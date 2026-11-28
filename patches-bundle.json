@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-28T18:34:18",
-  "description": "AdSkip follows the TikTok light and dark theme. Sound matches and personal marks stay on the device, with no shared database, votes or sync server. The patch is off by default. Built for TikTok 48.0.2.",
-  "download_url": "https://github.com/MidTano/HushFeed/releases/download/v0.86.4/patches-0.86.4.mpp",
+  "created_at": "2026-11-28T19:17:08",
+  "description": "Local AdSkip is included in the default patch selection. Auto-skipping still starts off: Hushfeed settings > Feed filter > Skip marked ads. Built for TikTok 48.0.2.",
+  "download_url": "https://github.com/MidTano/HushFeed/releases/download/v0.86.5/patches-0.86.5.mpp",
   "signature_download_url": "",
-  "version": "0.86.4"
+  "version": "0.86.5"
 }

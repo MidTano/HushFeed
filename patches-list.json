@@ -1,5 +1,5 @@
 {
-  "version": "v0.86.4",
+  "version": "v0.86.5",
   "appNames": {
     "com.zhiliaoapp.musically": "TikTok",
     "com.zhiliaoapp.musically.go": "TikTok Lite"
@@ -11964,9 +11964,9 @@
     },
     {
       "name": "Skip ads by sound",
-      "description": "Lets you mark an ad in any video from its share sheet, then skips that ad by its sound wherever it plays again, even under music or noise, the way Shazam finds a song. Ads are fingerprinted and matched on your phone. Off by default. Manage it in Hushfeed settings > Feed filter.",
+      "description": "Lets you mark an ad in any video from its share sheet, then skips that ad by its sound wherever it plays again, even under music or noise, the way Shazam finds a song. Ads are fingerprinted and matched on your phone. The in-app switch is off by default; turn it on in Hushfeed settings > Feed filter > Skip marked ads.",
       "category": "Feed",
-      "use": false,
+      "use": true,
       "dependencies": [
         "Patch",
         "Settings"
