@@ -4,6 +4,10 @@ Every Hushfeed release, newest first.
 
 ## Unreleased
 
+## 0.86.1 (MidTano test fork)
+
+* Port the Metra v0.18.5 AdSkip fixes: one-shot Watch, skip on re-entry, and faster, cancellation-aware scanning.
+
 * Hushfeed moves to TikTok 48.0.2, and only that one. 47.9.3 isn't supported anymore. Get the 48.0.2 bundle or APK from APKMirror and patch it with your usual signing key so your login and settings come along.
 * With `Long-press Profile for Watch history` on, holding Profile opens your watch history again. It had started opening a blank white page, since TikTok moved Watch history to a new page and stopped serving the old one.
 * `Hide suggested replies` is gone from Inbox settings. TikTok 48.0.2 doesn't show suggested replies in chats anymore, so the switch had nothing left to hide.

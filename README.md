@@ -1,3 +1,5 @@
+> **MidTano test fork:** [Add the fork to Morphe](https://morphe.software/add-source?github=MidTano%2FHushFeed) or [download our test bundle](https://github.com/MidTano/HushFeed/releases/latest). The original HushFeed project and its official releases are maintained by SysAdminDoc.
+
 ![Hushfeed. Take back your feed with focused controls for filtering, gestures, playback, downloads and privacy.](assets/readme-hero.png)
 
 <p align="center">
