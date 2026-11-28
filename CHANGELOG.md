@@ -4,6 +4,10 @@ Every Hushfeed release, newest first.
 
 ## Unreleased
 
+## 0.86.2 (MidTano test fork)
+
+* Restore all fourteen Kawaii animations in the AdSkip notice without relying on private TikTok Lottie class names. The countdown and one-shot Watch behavior are unchanged.
+
 ## 0.86.1 (MidTano test fork)
 
 * Port the Metra v0.18.5 AdSkip fixes: one-shot Watch, skip on re-entry, and faster, cancellation-aware scanning.
