@@ -488,7 +488,7 @@ final class AdSegmentEditor {
     private String defaultName() {
         String nick = authorName();
         String base = L10n.t("Ad");
-        int n = AdSegmentStore.ownCount() + 1;
+        int n = AdSegmentStore.size() + 1;
         return nick == null ? base + " " + n : base + " " + n + " · " + nick;
     }
 

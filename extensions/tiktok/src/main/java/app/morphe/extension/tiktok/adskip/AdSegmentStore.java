@@ -51,16 +51,6 @@ final class AdSegmentStore {
         }
     }
 
-    /** Segments marked on this phone, leaving out those only the shared base sent. */
-    static int ownCount() {
-        synchronized (LOCK) {
-            ensureLoaded();
-            int n = 0;
-            for (AdSegment s : segments) if (!isSharedOnly(s)) n++;
-            return n;
-        }
-    }
-
     static int enabledCount() {
         synchronized (LOCK) {
             ensureLoaded();
